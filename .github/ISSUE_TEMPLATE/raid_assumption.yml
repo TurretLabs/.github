@@ -1,0 +1,52 @@
+name: "RAID: Assumption"
+description: Something taken as true that the work depends on. Shown in the RAID log on the Mission-enRoll board.
+title: "[Assumption]: "
+labels: ["raid:assumption"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **assumption** is something that is taken as true without proof, and the work depends on it.
+        It appears in the RAID log under Contingencies on the Mission-enRoll board within 15 minutes.
+        **Assign the issue to its owner.** To tie it to an epic, make it a sub-issue of that epic (Relationships → Add parent).
+        Every issue named anywhere in this issue's text counts as work it affects; mention other issues in a comment.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What we assume, and what changes if it turns out to be wrong.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: How much it affects the work. The board reads this answer, or an impact:high, impact:medium or impact:low label.
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: affects
+    attributes:
+      label: Affected work items
+      description: "The issues it affects, one per line, as #12, owner/repo#12 or a link. The board links them."
+      placeholder: |
+        #12
+        TurretLabs/Art-enRoll#34
+    validations:
+      required: false
+
+  - type: textarea
+    id: response
+    attributes:
+      label: How we check it
+      description: Who confirms it, how, and by when.
+    validations:
+      required: false
