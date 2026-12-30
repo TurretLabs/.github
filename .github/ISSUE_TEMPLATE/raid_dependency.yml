@@ -1,0 +1,52 @@
+name: "RAID: Dependency"
+description: Something the work needs from outside the team. Shown in the RAID log on the Mission-enRoll board.
+title: "[Dependency]: "
+labels: ["raid:dependency"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A **dependency** is something that the work needs from someone outside the team.
+        It appears in the RAID log under Contingencies on the Mission-enRoll board within 15 minutes.
+        **Assign the issue to its owner.** To tie it to an epic, make it a sub-issue of that epic (Relationships → Add parent).
+        Every issue named anywhere in this issue's text counts as work it affects; mention other issues in a comment.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What we need, from whom, and by when.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: How much it affects the work. The board reads this answer, or an impact:high, impact:medium or impact:low label.
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: affects
+    attributes:
+      label: Affected work items
+      description: "The issues it affects, one per line, as #12, owner/repo#12 or a link. The board links them."
+      placeholder: |
+        #12
+        TurretLabs/Art-enRoll#34
+    validations:
+      required: false
+
+  - type: textarea
+    id: response
+    attributes:
+      label: Status and follow-up
+      description: Where it stands and the next step to get it.
+    validations:
+      required: false

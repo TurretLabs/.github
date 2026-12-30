@@ -1,0 +1,52 @@
+name: "RAID: Issue"
+description: A problem affecting the work now. Shown in the RAID log on the Mission-enRoll board.
+title: "[Issue]: "
+labels: ["raid:issue"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **issue** is something that is happening now and affects the work.
+        It appears in the RAID log under Contingencies on the Mission-enRoll board within 15 minutes.
+        **Assign the issue to its owner.** To tie it to an epic, make it a sub-issue of that epic (Relationships → Add parent).
+        Every issue named anywhere in this issue's text counts as work it affects; mention other issues in a comment.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is happening, since when, and what it affects.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: How much it affects the work. The board reads this answer, or an impact:high, impact:medium or impact:low label.
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: affects
+    attributes:
+      label: Affected work items
+      description: "The issues it affects, one per line, as #12, owner/repo#12 or a link. The board links them."
+      placeholder: |
+        #12
+        TurretLabs/Art-enRoll#34
+    validations:
+      required: false
+
+  - type: textarea
+    id: response
+    attributes:
+      label: Resolution
+      description: What we are doing about it, and what would close it.
+    validations:
+      required: false
